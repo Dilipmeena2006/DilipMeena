@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050814" />
+  <meta name="description" content="Mr. Dilip Meena (IIT Mandi CSE, Batch 2026) - Founder of Code Nova Institute of Technology. Software Development, AI/ML, Game Development, Tech Education & Research." />
+  <meta name="keywords" content="Dilip Meena, Code Nova Institute of Technology, IIT Mandi Batch 2026, Game Development, AI ML, Chandigarh AQI, Lalsot Dausa" />
+  <meta name="author" content="Mr. Dilip Meena" />
+  <title>Mr. Dilip Meena | Code Nova Institute of Technology (3D Portal)</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050814',
+            carddark: '#0b1122',
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 bg-grid selection:bg-blue-600 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-3d !transform-none border-b border-slate-200/70 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#desktop-hero" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-fuchsia-600 flex items-center justify-center text-white font-display font-black text-lg shadow-lg shadow-blue-600/30">
+          CN
+        </div>
+        <div>
+          <span class="font-display font-bold text-base sm:text-lg tracking-tight block leading-none">Code Nova</span>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400">3D Tech & Gaming Hub</span>
+        </div>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-5 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+        <a href="#desktop-hero" class="hover:text-blue-500 transition">1. Desktop</a>
+        <a href="#bio-story" class="hover:text-blue-500 transition">2. Bio & Story</a>
+        <a href="#startup" class="hover:text-blue-500 transition">3. Startup</a>
+        <a href="#store-projects" class="hover:text-blue-500 transition">4. Store & R&D</a>
+        <a href="#skills" class="hover:text-blue-500 transition">5. Skills</a>
+        <a href="#internships" class="hover:text-blue-500 transition">6. Internships</a>
+        <a href="#courses" class="hover:text-blue-500 transition">7. Courses</a>
+        <a href="#contact" class="hover:text-blue-500 transition">8. Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 no-print">
+        <button onclick="toggleTheme()" title="Toggle Theme" class="w-9 h-9 rounded-xl bg-slate-200/80 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-amber-300 transition">
+          <i id="themeIcon" class="fa-solid fa-sun text-sm"></i>
+        </button>
+        <button onclick="window.print()" title="Save Official PDF" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-xs font-semibold transition">
+          <i class="fa-solid fa-file-pdf text-rose-500"></i> PDF
+        </button>
+        <button onclick="installAppPrompt()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md shadow-blue-600/25 transition">
+          <i class="fa-solid fa-mobile-screen-button"></i> <span class="hidden sm:inline">3D App</span>
+        </button>
+        <button onclick="toggleMobileDrawer()" class="xl:hidden w-9 h-9 rounded-xl bg-slate-200/80 dark:bg-slate-800 flex items-center justify-center">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="hidden xl:hidden px-4 pt-2 pb-4 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-obsidian/95 space-y-1 text-sm font-medium">
+      <a href="#desktop-hero" onclick="toggleMobileDrawer()" class="block py-2 px-3 rounded-lg hover:bg-blue-500/10">1. Desktop Page</a>
+      <a href="#bio-story" onclick="toggleMobileDrawer()" class="block py-2 px-3 rounded-lg hover:bg-blue-500/10">2. Bio & Struggle Story</a>
+      <a href="#startup" onclick="toggleMobileDrawer()" class="block py-2 px-3 rounded-lg hover:bg-blue-500/10">3. Code Nova Startup & Gaming</a>
+      <a href="#store-projects" onclick="toggleMobileDrawer()" class="block py-2 px-3 rounded-lg hover:bg-blue-500/10">4. Projects & Store (3500+)</a>
+      <a href="#skills" onclick="toggleMobileDrawer()" class="block py-2 px-3 rounded-lg hover:bg-blue-500/10">5. Skills & Programs</a>
+      <a href="#internships" onclick="toggleMobileDrawer()" class="block py-2 px-3 rounded-lg hover:bg-blue-500/10">6. Internships</a>
+      <a href="#courses" onclick="toggleMobileDrawer()" class="block py-2 px-3 rounded-lg hover:bg-blue-500/10">7. IIT Mandi Courses</a>
+      <a href="#contact" onclick="toggleMobileDrawer()" class="block py-2 px-3 rounded-lg bg-blue-600 text-white">8. Contact</a>
+    </div>
+  </header>
+
+  <main class="pt-20 pb-24">
+
+    <!-- ==================== 1. 3D DESKTOP PAGE ==================== -->
+    <section id="desktop-hero" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+      <div class="desktop-3d-shell rounded-[2rem] p-6 sm:p-10 relative overflow-hidden">
+        <!-- Desktop Top OS Window Bar -->
+        <div class="flex items-center justify-between pb-5 mb-8 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            <span class="ml-3 text-xs font-mono text-slate-400 hidden sm:inline">codenova://founder-desktop — IIT Mandi CSE (Batch 2026)</span>
+          </div>
+          <span class="text-[11px] font-mono px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">
+            3D INTERACTIVE MODE
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              B.TECH CSE GRADUATE • IIT MANDI (BATCH 2026) • FOUNDER, CODE NOVA
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-black tracking-tight leading-[1.08] text-white">
+              Mr. <span class="gradient-3d">Dilip Meena</span>
+            </h1>
+
+            <p class="text-base sm:text-lg font-semibold text-blue-300">
+              Software Development • AI / ML • Game Development • Technical Education
+            </p>
+
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Experienced Computer Science and Engineering graduate from <strong>Indian Institute of Technology (IIT) Mandi, Batch 2026</strong>, with strong proficiency in <strong>C, C++, and Python</strong>, and a passion for software development, algorithm design, and problem-solving. Founder of <strong>Code Nova Institute of Technology</strong>—building real-world projects, teaching technical skills, exploring innovative gaming solutions, and creating opportunities for technology enthusiasts to learn and grow.
+            </p>
+
+            <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+              <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10"><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i> Lalsot, Dausa, RJ — 303503</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10"><i class="fa-solid fa-rocket text-amber-400 mr-1"></i> Startup 2026–2027</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 pt-1">
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-center">
+                <div class="text-2xl sm:text-3xl font-black text-sky-400">3500+</div>
+                <div class="text-[11px] text-slate-400">Projects Executed</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-center">
+                <div class="text-2xl sm:text-3xl font-black text-purple-400">35+</div>
+                <div class="text-[11px] text-slate-400">Corporate Partners</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-center">
+                <div class="text-2xl sm:text-3xl font-black text-emerald-400">95%</div>
+                <div class="text-[11px] text-slate-400">ML Model Accuracy</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2 no-print">
+              <a href="#bio-story" class="px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition flex items-center gap-2">
+                <i class="fa-solid fa-book-open"></i> Read Full Journey Story
+              </a>
+              <a href="#store-projects" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-store text-amber-400"></i> Explore Store & R&D
+              </a>
+              <button onclick="downloadVCard()" class="px-4 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-400/30 text-emerald-300 font-bold text-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-address-card"></i> Save .vcf
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D Tilt Photo Card -->
+          <div class="lg:col-span-5 perspective-container">
+            <div id="tiltCard" class="tilt-card rounded-[1.75rem] p-1 bg-gradient-to-br from-sky-400 via-indigo-500 to-fuchsia-500 shadow-2xl">
+              <div class="bg-slate-950 rounded-[1.6rem] overflow-hidden relative">
+                <img 
+                  src="IMG-20260825-WA0004.jpg" 
+                  onerror="this.src='https://uploads.onecompiler.io/43gjg5v8v/43mhx23wn/Photo_page-0001.jpg'" 
+                  alt="Mr. Dilip Meena - IIT Mandi CSE Batch 2026 & Founder of Code Nova Institute of Technology" 
+                  class="w-full h-[180px] sm:h-[1030px] object-cover object-top"
+                />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent p-5 text-white">
+                  <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-[10px] font-mono uppercase font-bold">3D Founder Card</span>
+                  <h2 class="text-xl font-bold mt-1">Mr. Dilip Meena</h2>
+                  <p class="text-xs text-slate-300">IIT Mandi (B.Tech CSE, Batch 2026) • Code Nova Founder</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. BIO & FULL MOTIVATIONAL STORY ==================== -->
+    <section id="bio-story" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="glass-3d rounded-3xl p-6 sm:p-10 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-widest text-blue-500">Biography & Resilience Journey</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">दिलीप मीना: संघर्ष से आईआईटी मंडी व कोड नोवा तक</h2>
+          </div>
+          <div class="flex gap-2 no-print">
+            <button onclick="switchStoryLang('hi')" id="btnStoryHi" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">हिन्दी (Full Story)</button>
+            <button onclick="switchStoryLang('en')" id="btnStoryEn" class="px-3.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">English Summary</button>
+          </div>
+        </div>
+
+        <!-- 3 Core Pillars -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-mono font-bold text-blue-500">ROOTS & SCHOOLING</span>
+            <h3 class="text-lg font-bold mt-1">Apel Academy, Lalsot (303503)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              From a humble farmer family in Dausa, Rajasthan. Top distinction in Physics, Chemistry & Mathematics at Apel Academy despite isolation and lack of support—turning weakness into strength and scoring 95 & 99 percentile in JEE Mains + clearing JEE Advanced without coaching.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-mono font-bold text-purple-500">IIT MANDI (BATCH 2026)</span>
+            <h3 class="text-lg font-bold mt-1">B.Tech CSE & R&D Execution</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              Overcame severe emotional & financial hardships with the blessings of parents and Guru Sunil Sir. Completed B.Tech CSE at IIT Mandi (Batch 2026), mastering DSA, C, C++, Python, AI/ML, signal processing, software internships, IIT project delivery, Shimla telecom work, and anti-illegal radius device vision.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-mono font-bold text-pink-500">CURRENT MISSION</span>
+            <h3 class="text-lg font-bold mt-1">Founder & Builder</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              After graduating from college, launched & expanded <strong>Code Nova Institute of Technology</strong>—driving software engineering, project-based learning, tech education, and gaming development with relentless ambition.
+            </p>
+          </div>
+        </div>
+
+        <!-- Full Long Story Container -->
+        <div id="storyHindi" class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 bg-slate-100/60 dark:bg-slate-900/60 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <h3 class="text-xl font-bold text-blue-600 dark:text-blue-400">बी.टेक छात्र का संघर्ष: लचीलेपन की यात्रा</h3>
+          <p>
+            दिलीप मीना ने हमेशा इंजीनियर बनने का सपना देखा था। राजस्थान के दौसा में एक मध्यम वर्गीय किसान परिवार से आने के कारण, उन्होंने कड़ी मेहनत की और आईआईटी मंडी में प्रवेश प्राप्त किया, जहाँ उन्होंने कंप्यूटर साइंस इंजीनियरिंग की पढ़ाई की। उनके पिता एक किसान थे, और उनकी माँ एक गृहिणी थीं। आर्थिक संघर्षों के बावजूद, दिलीप एक मेहनती, सक्रिय और मददगार लड़का था, जो जल्दी सीखता था और अपने खाली समय में विभिन्न गतिविधियों में व्यस्त रहता था।
+          </p>
+          <p>
+            उनकी यात्रा चुनौतियों से भरी थी। दौसा के लालसोट में एपेल अकादमी में 12वीं कक्षा में पढ़ते समय, उन्होंने अनेक चुनौतियों का सामना किया—जैसे किसी का सपोर्ट न मिलना, दोस्त न बनना और विभिन्न प्रकार की परेशानियों के बीच उन्होंने अपनी 12वीं कक्षा उत्तीर्ण की। इसके बाद उन्होंने ठाना कि अब मुझे कुछ बड़ा करना है और अपनी कमज़ोरी को ही अपनी ताकत बनाकर दिन-रात मेहनत से पढ़ाई की। उन्होंने जेईई मेन्स का पेपर दिया; पहले लगा कि शायद सिलेक्शन न हो पाए, पर ऊपर वाले को कुछ और ही मंज़ूर था—पहले पेपर में <strong>95 परसेंटाइल</strong> और दूसरे पेपर में <strong>99 परसेंटाइल</strong> प्राप्त किए, और फिर <strong>जेईई एडवांस्ड</strong> भी क्लियर कर लिया। पर उन्होंने कभी इसका घमंड नहीं किया। लोग कहते थे कि इन पर पैसा खर्च करना व्यर्थ है, पर उनके माता-पिता ने कभी बुरा नहीं माना और उन पर भरोसा रखते हुए खर्च करते गए ताकि उनका बेटा गर्व से सर ऊंचा कर सके।
+          </p>
+          <p>
+            जीवन में ऐसे कठिन क्षण भी आए जब उन्हें लगा कि आगे क्या होगा और उन्होंने आत्महत्या का प्रयास भी किया, सात दिन अस्पताल में बिताए जहाँ पिता ने अपनी सारी बचत इलाज में खर्च कर दी। इकलौती संतान की हालत देखकर माता-पिता बेहद दुखी थे।
+          </p>
+          <blockquote class="border-l-4 border-blue-500 pl-4 italic text-slate-800 dark:text-slate-200 bg-blue-500/5 py-2 rounded-r-xl">
+            "जिंदगी एक किताब की तरह होती है, कुछ पन्ने खुशियों के, कुछ गम के—लेकिन एक चीज़ याद रखना दोस्तों, आखिरी पन्ना हमेशा नई सुबह लाता है।"
+          </blockquote>
+          <p>
+            समय के साथ दिलीप को फिर से उठने की ताकत मिली। उनकी सबसे बड़ी प्रेरणा उनके <strong>गुरु सुनील सर</strong> थे, जिनका वे अत्यंत सम्मान करते थे। नए दृढ़ संकल्प के साथ, बिना किसी कोचिंग या ट्यूशन के, उन्होंने जेईई एडवांस पास किया और आईआईटी मंडी में सीट हासिल की।
+          </p>
+          <blockquote class="border-l-4 border-purple-500 pl-4 italic text-slate-800 dark:text-slate-200 bg-purple-500/5 py-2 rounded-r-xl">
+            "गिरते हैं शह-सवार ही मैदान-ए-जंग में, वो तिफ़्ल क्या गिरे जो घुटनों के बल चले?"
+          </blockquote>
+          <p>
+            आईआईटी मंडी ज्वाइन करने के बाद भी परेशानियाँ आईं, पर उन्होंने हार नहीं मानी। माता-पिता और गुरु के विश्वास के साथ उन्होंने ज्वाइन करने के 6 महीने बाद ही <strong>सॉफ्टवेयर डेवलपर</strong> की 3 महीने की इंटर्नशिप पूरी की, फिर <strong>सोशल मीडिया हैंडलिंग</strong> की 3 महीने की इंटर्नशिप की, 6 महीने पढ़ाई पर फोकस किया, और फिर <strong>वेब डिजाइनिंग</strong> तथा <strong>आर्टिफिशियल इंटेलिजेंस</strong> की इंटर्नशिप में भी बेहतरीन प्रदर्शन किया। उन्होंने आईआईटी मंडी का प्रोजेक्ट 3 महीने में दिन-रात मेहनत करके पूरा किया, शिमला की टेलीकॉम कंपनी के प्रोजेक्ट और 1 वर्षीय इंटर्नशिप अनुभव को आगे बढ़ाया, और एक ऐसा डिवाइस बनाने का संकल्प भी लिया जिसके रेडियस में कोई अवैध गतिविधि न हो सके।
+          </p>
+          <p>
+            <strong>अब दिलीप ने अपनी कॉलेज की पढ़ाई (IIT Mandi, Batch 2026) पूरी कर ली है</strong> और अपनी खुद की संस्था—<strong>Code Nova Institute of Technology</strong>—के माध्यम से सॉफ्टवेयर डेवलपमेंट, टेक्निकल एजुकेशन और गेमिंग डेवलपमेंट में आगे बढ़ रहे हैं। इतने संघर्ष के बाद भी वे रुक नहीं रहे हैं—उनके सपने बड़े हैं और यह यात्रा हर संघर्ष कर रहे इंसान को सिखाती है कि कठिन समय अस्थायी है, पर उससे मिले सबक हमेशा रहते हैं।
+          </p>
+        </div>
+
+        <div id="storyEnglish" class="hidden space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 bg-slate-100/60 dark:bg-slate-900/60 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <h3 class="text-xl font-bold text-blue-600 dark:text-blue-400">From Rural Dausa to IIT Mandi (Batch 2026) & Code Nova</h3>
+          <p>
+            Born into a middle-class farming family in Lalsot, Dausa, Rajasthan (303503), Dilip Meena faced isolation and financial hurdles during his schooling at Apel Academy. Turning adversity into strength, he cleared JEE Mains (95 & 99 percentile) and JEE Advanced without coaching, overcoming deep personal struggles with the support of his parents and revered mentor Sunil Sir.
+          </p>
+          <p>
+            At IIT Mandi (B.Tech CSE, Batch 2026), he balanced rigorous academics with internships across software development, social media management, web design, and AI, completed a 3-month IIT project, engaged with a Shimla telecom initiative, and envisioned a device preventing illegal activity within its radius. Having graduated, he leads <strong>Code Nova Institute of Technology</strong> to build software, deliver project-based technical education, and innovate in gaming development.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. STARTUP (CODE NOVA) ==================== -->
+    <section id="startup" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="glass-3d rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-widest text-blue-500">An IIT Mandi Student's Initiative • Startup 2026–2027</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Code Nova Institute of Technology</h2>
+            <p class="text-base sm:text-lg font-bold text-amber-500 mt-1">
+              Learn Today • Code Tomorrow • Build Your Future
+            </p>
+          </div>
+          <span class="px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 text-xs font-mono font-bold self-start lg:self-auto">
+            SOFTWARE • EDUCATION • GAMING
+          </span>
+        </div>
+
+        <p class="text-slate-600 dark:text-slate-300 mt-6 leading-relaxed max-w-4xl">
+          Code Nova Institute of Technology is an emerging technology venture focused on <strong>software development, project-based learning, technical education, and gaming development</strong>. It bridges academic CS with industry technology—offering direct entry into <strong>Computer Science, Cybersecurity, and Data Engineering</strong> while building real-world projects and innovative gaming solutions.
+        </p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+          <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+            <i class="fa-solid fa-handshake text-2xl text-blue-500 mb-2"></i>
+            <h4 class="font-bold text-lg">35+ Private Partners</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Google, Microsoft, Amazon, Infosys & tech ecosystem alliances.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+            <i class="fa-solid fa-landmark text-2xl text-emerald-500 mb-2"></i>
+            <h4 class="font-bold text-lg">3–4 Govt Engagements</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Executed civic & environmental monitoring initiatives.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+            <i class="fa-solid fa-layer-group text-2xl text-purple-500 mb-2"></i>
+            <h4 class="font-bold text-lg">3500+ Projects Executed</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Delivered across software, hardware, AI & learning platforms.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+            <i class="fa-solid fa-gamepad text-2xl text-fuchsia-500 mb-2"></i>
+            <h4 class="font-bold text-lg">4 Core R&D + Gaming</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Deep R&D projects alongside innovative gaming development.</p>
+          </div>
+        </div>
+
+        <!-- Chandigarh AQI Tracker -->
+        <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-blue-600/10 via-indigo-600/10 to-emerald-600/10 border border-blue-500/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-emerald-500 text-white text-[10px] font-bold uppercase">Featured Key Govt Initiative</span>
+              <h3 class="text-xl font-bold mt-1">Chandigarh AQI Monitoring & Analysis Project</h3>
+            </div>
+            <div class="flex items-center gap-2 no-print">
+              <button onclick="simulateAqiTelemetry()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold">
+                <i class="fa-solid fa-rotate mr-1"></i> Live Node Sample
+              </button>
+              <span class="text-xs font-mono px-3 py-1.5 rounded-lg bg-slate-900 text-emerald-300 border border-emerald-500/30">
+                21 Aug 2025 – 20 Aug 2027
+              </span>
+            </div>
+          </div>
+          <div class="flex flex-wrap justify-between text-xs font-bold mb-1.5 gap-2">
+            <span id="aqiTelemetryText" class="text-slate-600 dark:text-slate-300">Deployment & Sensor Network Telemetry Milestone</span>
+            <span class="text-emerald-600 dark:text-emerald-400">68% Progress Completed</span>
+          </div>
+          <div class="w-full h-3.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden p-0.5">
+            <div class="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400" style="width: 68%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FULL STORE & FEATURED PROJECTS ==================== -->
+    <section id="store-projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold text-blue-500 uppercase">Code Nova Store & R&D Catalog</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Featured High-Tech Projects & Solutions Store</h2>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-bold no-print">
+          <button onclick="filterProjects('all', this)" class="proj-tab px-3.5 py-2 rounded-xl bg-blue-600 text-white">All (5)</button>
+          <button onclick="filterProjects('ai', this)" class="proj-tab px-3.5 py-2 rounded-xl glass-3d">AI & ML</button>
+          <button onclick="filterProjects('iot', this)" class="proj-tab px-3.5 py-2 rounded-xl glass-3d">IoT & Robotics</button>
+        </div>
+      </div>
+
+      <div id="projectsContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Code Nova Store Offerings (Programs, Software, Gaming & Project Kits) -->
+      <div class="glass-3d rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-xs font-mono font-bold text-amber-500 uppercase">Official Storefront</span>
+            <h3 class="text-2xl font-extrabold">Code Nova Solutions, Gaming & Learning Store</h3>
+          </div>
+          <span class="text-xs font-mono text-slate-400">3500+ Projects Delivered</span>
+        </div>
+
+        <div id="storeGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SKILLS & ACADEMIC PROGRAMS ==================== -->
+    <section id="skills" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-8 glass-3d p-6 sm:p-8 rounded-3xl">
+          <span class="text-xs font-mono font-bold text-blue-500 uppercase">Technical & Leadership Stack</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-6">Core Skills (C, C++, Python, AI/ML, Web, App & Leadership)</h2>
+          <div id="skillsGrid" class="flex flex-wrap gap-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-4 glass-3d p-6 sm:p-8 rounded-3xl">
+          <span class="text-xs font-mono font-bold text-purple-500 uppercase">Code Nova Curriculum</span>
+          <h3 class="text-2xl font-extrabold mt-1 mb-2">Academic CSE Programs</h3>
+          <p class="text-xs font-semibold text-amber-500 mb-5">School to B.Tech (Cortex to Technology)</p>
+          <div class="space-y-3 text-sm">
+            <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+              <i class="fa-solid fa-shield-halved text-blue-500"></i>
+              <span class="font-semibold">Cyber Security & Defense</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+              <i class="fa-solid fa-chart-line text-emerald-500"></i>
+              <span class="font-semibold">Data Handling & Data Visualization</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+              <i class="fa-solid fa-server text-purple-500"></i>
+              <span class="font-semibold">Computer Networks & Systems Architecture</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+              <i class="fa-solid fa-code-branch text-rose-500"></i>
+              <span class="font-semibold">Software Engineering & Design of Algorithms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. INTERNSHIPS ==================== -->
+    <section id="internships" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="mb-8">
+        <span class="text-xs font-mono font-bold text-blue-500 uppercase">Experience & Research</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Internships & Roles</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-3d p-6 rounded-2xl">
+          <span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-500 text-xs font-bold">AI / Research</span>
+          <h3 class="text-xl font-bold mt-3">IIT Mandi — AI/ML Research Intern</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Analyzed complex multi-antenna signal arrays and implemented high-accuracy deep learning classification pipelines.
+          </p>
+        </div>
+        <div class="glass-3d p-6 rounded-2xl">
+          <span class="px-2.5 py-1 rounded-md bg-purple-500/15 text-purple-500 text-xs font-bold">Computer Vision</span>
+          <h3 class="text-xl font-bold mt-3">NTPL — Artificial Intelligence Developer Intern</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Engineered autonomous shape classification algorithms and computer vision streaming modules for obstacle navigation.
+          </p>
+        </div>
+        <div class="glass-3d p-6 rounded-2xl">
+          <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-500 text-xs font-bold">Backend / Software</span>
+          <h3 class="text-xl font-bold mt-3">Samotya Software — Software Developer Intern</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Architected backend REST API routes, optimized query structures, and built modular frontend user dashboards.
+          </p>
+        </div>
+        <div class="glass-3d p-6 rounded-2xl">
+          <span class="px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-500 text-xs font-bold">Web Designer</span>
+          <h3 class="text-xl font-bold mt-3">FastJobs.io — Web Designer Intern</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Created responsive web user interfaces and optimized site navigation metrics.
+          </p>
+        </div>
+        <div class="glass-3d p-6 rounded-2xl">
+          <span class="px-2.5 py-1 rounded-md bg-pink-500/15 text-pink-500 text-xs font-bold">Social Media Manager</span>
+          <h3 class="text-xl font-bold mt-3">Wowidays — Social Media Manager Intern</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Managed brand growth strategies, performance analytics, and digital community engagement.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. COURSES ==================== -->
+    <section id="courses" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="glass-3d p-6 sm:p-10 rounded-3xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-mono font-bold text-blue-500 uppercase">IIT Mandi Coursework</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Courses Completed</h2>
+          </div>
+          <div class="relative w-full md:w-80 no-print">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+            <input type="text" id="courseFilterInput" onkeyup="renderCourses()" placeholder="Search course or code (e.g. CS-305)..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
+        <div id="coursesListGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT ==================== -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <span class="text-xs font-mono font-bold text-blue-500 uppercase">Official Contact</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Get In Touch With Dilip Meena</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">
+              Open for research partnerships, software/gaming projects, and Code Nova Institute of Technology initiatives.
+            </p>
+          </div>
+
+          <div class="glass-3d p-4 rounded-2xl flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <p class="text-[11px] font-mono uppercase text-slate-400">Emails</p>
+                <a href="mailto:dilipmeena9680@gmail.com" class="text-sm font-bold hover:text-blue-500 block">dilipmeena9680@gmail.com</a>
+                <a href="mailto:cnit1012@gmail.com" class="text-sm font-bold hover:text-blue-500 block">cnit1012@gmail.com</a>
+              </div>
+            </div>
+            <button onclick="copyText('dilipmeena9680@gmail.com')" class="p-2 rounded-lg hover:bg-blue-500/10 text-slate-400 no-print"><i class="fa-regular fa-copy"></i></button>
+          </div>
+
+          <div class="glass-3d p-4 rounded-2xl flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <p class="text-[11px] font-mono uppercase text-slate-400">Phone</p>
+                <a href="tel:+917877598620" class="text-sm font-bold hover:text-emerald-500 block">+91 7877598620</a>
+                <a href="tel:+919001289735" class="text-sm font-bold hover:text-emerald-500 block">+91 9001289735</a>
+              </div>
+            </div>
+            <button onclick="copyText('+91 7877598620')" class="p-2 rounded-lg hover:bg-emerald-500/10 text-slate-400 no-print"><i class="fa-regular fa-copy"></i></button>
+          </div>
+
+          <div class="glass-3d p-4 rounded-2xl flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <p class="text-[11px] font-mono uppercase text-slate-400">Code Nova Institute / Lalsot Office</p>
+              <p class="text-sm font-bold">Surakshit Nagar, Lalsot</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Lalsot, Dausa, RJ — 303503</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-3d p-6 sm:p-8 rounded-3xl no-print">
+          <h3 class="text-xl font-bold mb-1">Direct Inquiry & Store / Project Order</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Send an inquiry via Email or WhatsApp.</p>
+          <form onsubmit="submitEmailForm(event)" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">Your Name *</label>
+                <input type="text" id="userName" required placeholder="Enter full name" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Email or Phone *</label>
+                <input type="text" id="userContact" required placeholder="Email or Mobile" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Select Option</label>
+              <select id="userTopic" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-500">
+                <option>Software / AI / ML Project Inquiry</option>
+                <option>Gaming Development & Interactive Solutions</option>
+                <option>Code Nova Tech Education & Project-Based Learning</option>
+                <option>Research Partnership / Govt & Corporate Collaboration</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Message *</label>
+              <textarea id="userMsg" rows="4" required placeholder="Write your requirement..." class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-500"></textarea>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Send Email
+              </button>
+              <button type="button" onclick="sendWhatsAppMsg()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-base"></i> Send WhatsApp
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Project Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-carddark border border-slate-200 dark:border-slate-700 max-w-lg w-full rounded-3xl p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center hover:bg-rose-500 hover:text-white transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span id="modalBadge" class="px-2.5 py-1 rounded bg-blue-500/15 text-blue-500 text-xs font-bold"></span>
+      <h3 id="modalTitle" class="text-2xl font-extrabold mt-3"></h3>
+      <p id="modalDesc" class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"></p>
+      <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
+        <span class="text-xs font-mono text-slate-400">Code Nova Institute of Technology</span>
+        <a href="#contact" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-500">Inquire Now</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-20 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl border border-slate-700"></div>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 space-y-1.5">
+      <p class="font-bold text-slate-800 dark:text-slate-200">© 2026–2027 Code Nova Institute of Technology • Mr. Dilip Meena (IIT Mandi CSE, Batch 2026)</p>
+      <p>Surakshit Nagar, Lalsot, Dausa, Rajasthan — 303503 • Learn Today • Code Tomorrow • Build Your Future</p>
+    </div>
+  </footer>
+
+  <!-- Mobile App Bottom Bar -->
+  <nav class="xl:hidden fixed bottom-0 inset-x-0 z-40 glass-3d !transform-none border-t border-slate-200 dark:border-slate-800 flex justify-around py-2 text-[11px] font-semibold no-print">
+    <a href="#desktop-hero" class="flex flex-col items-center gap-0.5 hover:text-blue-500"><i class="fa-solid fa-desktop text-sm"></i><span>Desktop</span></a>
+    <a href="#bio-story" class="flex flex-col items-center gap-0.5 hover:text-blue-500"><i class="fa-solid fa-book text-sm"></i><span>Story</span></a>
+    <a href="#store-projects" class="flex flex-col items-center gap-0.5 hover:text-blue-500"><i class="fa-solid fa-store text-sm"></i><span>Store</span></a>
+    <a href="#startup" class="flex flex-col items-center gap-0.5 hover:text-blue-500"><i class="fa-solid fa-rocket text-sm"></i><span>CodeNova</span></a>
+    <a href="#contact" class="flex flex-col items-center gap-0.5 text-blue-600 dark:text-blue-400"><i class="fa-solid fa-envelope text-sm"></i><span>Contact</span></a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
